@@ -12,7 +12,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node -e \"console.log('@zzz/driver-mcp: no tests yet')\""
+    "test": "npm run build && node --test dist/__tests__/*.test.js"
   },
   "dependencies": {
     "@zzz/shared": "*",

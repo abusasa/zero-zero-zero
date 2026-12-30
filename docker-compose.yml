@@ -1,0 +1,43 @@
+services:
+  zzz:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: zzz-app
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      DATABASE_PATH: /app/data/zzz.db
+      SEARXNG_URL: http://searxng:8080
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - searxng
+    networks:
+      - zzz-internal
+    restart: unless-stopped
+
+  searxng:
+    image: searxng/searxng:latest
+    container_name: zzz-searxng
+    environment:
+      SEARXNG_BASE_URL: http://searxng:8080/
+    volumes:
+      - ./docker/searxng/settings.yml:/etc/searxng/settings.yml:ro
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    networks:
+      - zzz-internal
+    restart: unless-stopped
+
+networks:
+  zzz-internal:
+    driver: bridge

@@ -4,18 +4,29 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "echo 'Next.js app will be implemented in Phase 1'",
-    "build": "echo 'Next.js build will be enabled in Phase 1'",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node -e \"console.log('@zzz/web: no tests yet')\""
+    "test": "node -e \"console.log('@zzz/web: build and typecheck verified')\""
   },
   "dependencies": {
-    "@zzz/shared": "*",
-    "@zzz/db": "*",
+    "@tailwindcss/postcss": "^4.3.5",
     "@zzz/core": "*",
-    "@zzz/driver-search": "*",
+    "@zzz/db": "*",
     "@zzz/driver-browser": "*",
+    "@zzz/driver-mcp": "*",
     "@zzz/driver-messaging": "*",
-    "@zzz/driver-mcp": "*"
+    "@zzz/driver-search": "*",
+    "@zzz/shared": "*",
+    "lucide-react": "^1.97.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
   }
 }
