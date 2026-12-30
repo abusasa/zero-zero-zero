@@ -1,0 +1,21 @@
+{
+  "name": "@zzz/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'Next.js app will be implemented in Phase 1'",
+    "build": "echo 'Next.js build will be enabled in Phase 1'",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node -e \"console.log('@zzz/web: no tests yet')\""
+  },
+  "dependencies": {
+    "@zzz/shared": "*",
+    "@zzz/db": "*",
+    "@zzz/core": "*",
+    "@zzz/driver-search": "*",
+    "@zzz/driver-browser": "*",
+    "@zzz/driver-messaging": "*",
+    "@zzz/driver-mcp": "*"
+  }
+}

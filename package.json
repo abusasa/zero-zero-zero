@@ -1,0 +1,31 @@
+{
+  "name": "zero-zero-zero",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ZeroZeroZero (ZZZ) - Self-hosted AI internet interface with dual-loop Worker + Guardian architecture",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "workspaces": [
+    "packages/shared",
+    "packages/db",
+    "packages/core",
+    "packages/drivers/search",
+    "packages/drivers/browser",
+    "packages/drivers/messaging",
+    "packages/drivers/mcp",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@zzz/web",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
